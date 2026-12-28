@@ -1,2 +1,41 @@
 html, body, #root { margin: 0; height: 100%; background: #050205; overflow: hidden; }
 canvas { display: block; touch-action: none; }
+
+.closing-message {
+	position: fixed;
+	z-index: 2;
+	left: 50%;
+	bottom: clamp(28px, 7vh, 64px);
+	display: flex;
+	align-items: baseline;
+	gap: 0.32em;
+	color: #f6dce2;
+	font-size: clamp(24px, 3.2vw, 42px);
+	font-weight: 600;
+	letter-spacing: 0.035em;
+	line-height: 1;
+	white-space: nowrap;
+	text-shadow: 0 0 12px rgba(255, 180, 204, 0.42), 0 0 32px rgba(219, 91, 139, 0.3);
+	opacity: 0;
+	transform: translate(-50%, 10px);
+	transition: opacity 1.8s ease, transform 1.8s cubic-bezier(0.2, 0.75, 0.25, 1);
+	pointer-events: none;
+	user-select: none;
+}
+
+.closing-message.is-visible {
+	opacity: 0.96;
+	transform: translate(-50%, 0);
+}
+
+.closing-message__accent {
+	color: #ffe6c4;
+	font-style: italic;
+}
+
+@media (max-width: 480px) {
+	.closing-message {
+		bottom: 6vh;
+		font-size: clamp(21px, 6vw, 30px);
+	}
+}

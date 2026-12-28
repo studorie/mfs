@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import languages from './utils/languageData.json'
 import { loadFonts } from './utils/fonts'
@@ -11,6 +11,7 @@ import Experience from './components/Experience'
 export default function App() {
   const [data, setData] = useState(null)
   const [playId, setPlayId] = useState(0)
+  const [showClosingMessage, setShowClosingMessage] = useState(false)
 
   useEffect(() => {
     loadFonts().then((stacks) => {
@@ -19,20 +20,36 @@ export default function App() {
       const t0 = performance.now()
       const flower = buildFlower(atlas.entries, { density: small ? 0.6 : 1 })
       console.info(`[flower] ${flower.count} sentences · ${flower.languages} languages · ${(performance.now() - t0) | 0} ms`)
-      setData({ atlas, flower })
+      setData({ atlas, flower, latinFont: stacks.latin })
     })
-    const onKey = (e) => (e.key === 'r' || e.key === 'R') && setPlayId((n) => n + 1)
+    const onKey = (e) => {
+      if (e.key === 'r' || e.key === 'R') {
+        setShowClosingMessage(false)
+        setPlayId((n) => n + 1)
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const handleComplete = useCallback(() => setShowClosingMessage(true), [])
+
   return (
-    <Canvas
-      dpr={[1, 2]}
-      gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ fov: 38, near: 0.05, far: 250, position: [3, 2, 4] }}
-    >
-      {data && <Experience key={playId} atlas={data.atlas} flower={data.flower} playId={playId} />}
-    </Canvas>
+    <>
+      <Canvas
+        dpr={[1, 2]}
+        gl={{ antialias: false, powerPreference: 'high-performance' }}
+        camera={{ fov: 38, near: 0.05, far: 250, position: [3, 2, 4] }}
+      >
+        {data && <Experience key={playId} atlas={data.atlas} flower={data.flower} playId={playId} onComplete={handleComplete} />}
+      </Canvas>
+      <div
+        className={`closing-message${showClosingMessage ? ' is-visible' : ''}`}
+        style={{ fontFamily: data?.latinFont }}
+        aria-hidden={!showClosingMessage}
+      >
+        <span>За теб,</span><span className="closing-message__accent">обичам те</span>
+      </div>
+    </>
   )
 }

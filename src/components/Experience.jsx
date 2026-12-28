@@ -20,7 +20,7 @@ function Lighting() {
   )
 }
 
-export default function Experience({ atlas, flower, playId }) {
+export default function Experience({ atlas, flower, playId, onComplete }) {
   const [free, setFree] = useState(false)
   const uniforms = useMemo(
     () => ({
@@ -35,7 +35,10 @@ export default function Experience({ atlas, flower, playId }) {
 
   useLayoutEffect(() => {
     setFree(false)
-    const tl = createGrowthTimeline(uniforms, cam, { onComplete: () => setFree(true) })
+    const tl = createGrowthTimeline(uniforms, cam, { onComplete: () => {
+      setFree(true)
+      onComplete?.()
+    } })
     // dev helpers: ?seek=12 jumps into the growth, &pause freezes it there
     const q = new URLSearchParams(window.location.search)
     const seek = Number(q.get('seek'))
@@ -44,7 +47,7 @@ export default function Experience({ atlas, flower, playId }) {
       if (q.has('pause')) tl.pause()
     }
     return () => tl.kill()
-  }, [uniforms, cam, playId])
+  }, [uniforms, cam, playId, onComplete])
 
   useFrame((_, dt) => {
     uniforms.uTime.value += Math.min(dt, 0.05)

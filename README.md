@@ -1,4 +1,4 @@
-# The language of love — a cinematic 3D typographic flower
+# Моето бъдещо нещо — a cinematic 3D typographic flower
 
 A peony-rose drawn entirely with sentences that mean "I love you" in 117 languages, each in its native script.
 About 23,000 sentences gather out of the dark. They form a tiny closed bud, which rises on a growing stem and opens layer by layer into a full bloom above a glossy black mirror. The whole sequence takes about 30 seconds.
